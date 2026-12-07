@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffae5">
+  <meta name="description" content="KOKI’s by JUJU, la maison des pâtes au fromage à Vêdoko, Cotonou. Consultez la carte et les horaires ou commandez à emporter.">
+  <title>KOKI’s by JUJU — La maison des pâtes au fromage à Cotonou</title>
+  <link rel="icon" type="image/png" href="assets/logo-kokis.png">
+  <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="KOKI’s by JUJU, accueil">
+        <img src="assets/logo-kokis.png" alt="" width="560" height="176">
+      </a>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="menu.html">Menu</a>
+      </nav>
+      <a class="header-phone" href="tel:+2290196982848">+229 01 96 98 28 48</a>
+      <details class="mobile-menu">
+        <summary>
+          <span class="sr-only">Menu de navigation</span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </summary>
+        <nav class="mobile-nav" aria-label="Navigation principale">
+          <div class="wrap mobile-nav__inner">
+            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="menu.html">Menu</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="hero" aria-labelledby="titre-accueil">
+      <div class="wrap">
+        <div class="hero__copy">
+          <p class="location-tag" data-enter="chip">Vêdoko, Cotonou</p>
+          <h1 class="hero__title" id="titre-accueil" data-enter="words">
+            <span>La maison des</span>
+            <strong>pâtes au fromage</strong>
+          </h1>
+          <p class="hero__intro" data-enter="copy">Mozzarella fondante et coquillettes généreuses, à savourer sur place ou à emporter.</p>
+          <div class="hero__actions">
+            <div class="button-row">
+              <a class="button button--primary" href="menu.html" data-enter="action">Voir le menu</a>
+              <a class="button button--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=KOKI%E2%80%99s%20by%20JUJU%2C%20V%C3%AAdoko%2C%20Cotonou%2C%20B%C3%A9nin">Itinéraire <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="opening-status" href="#horaires"><span id="opening-label" aria-live="polite">Horaires d’ouverture</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="hero__media">
+        <div class="hero__motion">
+          <img class="hero__photo" src="assets/coquillettes-deluxe.webp"
+            srcset="assets/coquillettes-deluxe-640.webp 640w, assets/coquillettes-deluxe.webp 1254w"
+            sizes="(min-width: 1920px) 920px, (min-width: 810px) 53vw, calc(100vw - 40px)"
+            width="1254" height="1254" alt="Coquillettes gratinées au fromage et aux herbes" fetchpriority="high">
+        </div>
+        <figcaption class="hero__feature">
+          <strong>Coquillettes Deluxe</strong>
+          <span>5&#8239;500 FCFA</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="signatures" aria-labelledby="titre-signatures">
+      <div class="wrap section-heading">
+        <h2 id="titre-signatures" data-enter="words">Les plats signatures</h2>
+        <a class="button button--outline" href="menu.html">Toute la carte <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="wrap signature-list" id="plats-signatures" aria-labelledby="titre-signatures" role="list">
+        <li class="signature-card">
+          <div class="signature-card__media signature-card__ingredients">
+            <p>Coquillettes, légumes, saucisse, sardines, frites et fromage.</p>
+          </div>
+          <div class="signature-card__copy">
+            <div class="signature-card__title">
+              <h3>Coquillettes Maison</h3>
+              <p class="price">3&#8239;500 FCFA</p>
+            </div>
+          </div>
+        </li>
+        <li class="signature-card">
+          <div class="signature-card__media" data-photo-reveal="dish">
+            <img src="assets/coquillettes-deluxe-640.webp"
+              srcset="assets/coquillettes-deluxe-640.webp 640w, assets/coquillettes-deluxe.webp 1254w"
+              sizes="(min-width: 810px) 392px, 85vw" width="640" height="640" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="signature-card__copy">
+            <div class="signature-card__title">
+              <h3>Coquillettes Deluxe</h3>
+              <p class="price">5&#8239;500 FCFA</p>
+            </div>
+            <p class="signature-card__description">Poulet, viande hachée, frites, saucisson et fromage.</p>
+          </div>
+        </li>
+        <li class="signature-card">
+          <div class="signature-card__media" data-photo-reveal="dish">
+            <img src="assets/pene-pasta.webp" width="785" height="810" alt="Bol de pâtes gratinées" loading="lazy" decoding="async">
+          </div>
+          <div class="signature-card__copy">
+            <h3>Péné Pasta</h3>
+            <dl class="signature-card__options">
+              <div><dt>Aux légumes</dt><dd class="price">5&#8239;000 FCFA</dd></div>
+              <div><dt>À la crème</dt><dd class="price">6&#8239;000 FCFA</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ul>
+      <div class="wrap signature-controls" hidden>
+        <button type="button" aria-label="Plat précédent" aria-controls="plats-signatures" data-scroll-by="-1">←</button>
+        <button type="button" aria-label="Mettre le défilement en pause" aria-controls="plats-signatures" data-carousel-pause hidden>Ⅱ</button>
+        <button type="button" aria-label="Plat suivant" aria-controls="plats-signatures" data-scroll-by="1">→</button>
+      </div>
+    </section>
+
+    <section class="room" aria-labelledby="titre-salle">
+      <div class="wrap room__inner">
+        <div class="room__copy">
+          <h2 id="titre-salle" data-enter="words"><span>À table</span><strong>à Vêdoko</strong></h2>
+          <p data-enter="copy">Déjeunez ou dînez dans notre salle climatisée. Vous pouvez aussi commander à emporter par téléphone.</p>
+          <a class="button button--outline" href="tel:+2290196982848" data-enter="action">Appeler le restaurant</a>
+        </div>
+        <div class="room__photo" data-photo-reveal="room">
+          <img src="assets/salle.webp" width="1280" height="728" alt="Salle de KOKI’s, avec ses murs jaunes et ses tables en bois" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="visit dark" id="horaires" aria-labelledby="titre-horaires">
+      <div class="wrap visit__inner">
+        <h2 id="titre-horaires" data-enter="words">Horaires et accès</h2>
+        <div class="visit__grid">
+          <div class="visit-panel" data-enter="hours">
+            <h3 id="horaires-ouverture">Horaires d’ouverture</h3>
+            <table class="hours" aria-labelledby="horaires-ouverture">
+              <tbody>
+                <tr><th scope="row">Lundi</th><td>Fermé</td></tr>
+                <tr><th scope="row">Mardi à vendredi</th><td>9 h à 1 h le lendemain</td></tr>
+                <tr><th scope="row">Samedi</th><td>9 h à 2 h le lendemain</td></tr>
+                <tr><th scope="row">Dimanche</th><td>9 h à 23 h</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visit-panel" data-enter="access">
+            <div class="visit-panel__location">
+              <h3>Vêdoko, Cotonou</h3>
+              <address>2<sup>e</sup> von à droite après la pharmacie Mont des Olivier, en allant vers l’immeuble Jean Pliya.</address>
+            </div>
+            <div class="button-row">
+              <a class="button button--cream" href="https://www.google.com/maps/dir/?api=1&amp;destination=KOKI%E2%80%99s%20by%20JUJU%2C%20V%C3%AAdoko%2C%20Cotonou%2C%20B%C3%A9nin">Itinéraire <span aria-hidden="true">↗</span></a>
+              <a class="button button--dark-outline" href="https://wa.me/22996982848">WhatsApp <span aria-hidden="true">↗</span></a>
+            </div>
+            <address class="visit-panel__contact">
+              <a href="tel:+2290196982848">+229 01 96 98 28 48</a>
+              <a href="mailto:aureliensemevoh@gmail.com">aureliensemevoh@gmail.com</a>
+            </address>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark">
+    <div class="wrap footer__inner">
+      <div class="footer__grid">
+        <div class="footer__brand" data-enter="footer" style="--enter-delay: 400ms">
+          <a class="footer__logo" href="index.html">
+            <img src="assets/logo-kokis.png" width="560" height="176" alt="KOKI’s by JUJU">
+          </a>
+          <p>La maison des pâtes au fromage</p>
+        </div>
+        <nav class="footer__group" aria-label="Navigation de pied de page" data-enter="footer" style="--enter-delay: 600ms">
+          <p class="footer__heading">Navigation</p>
+          <a href="index.html">Accueil</a>
+          <a href="menu.html">Menu</a>
+        </nav>
+        <div class="footer__group" data-enter="footer" style="--enter-delay: 800ms">
+          <p class="footer__heading">Contact</p>
+          <a href="tel:+2290196982848">+229 01 96 98 28 48</a>
+          <a href="https://www.instagram.com/mr_kokiis/">Instagram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="footer__group" data-enter="footer" style="--enter-delay: 1000ms">
+          <p class="footer__heading">Vêdoko, Cotonou</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=KOKI%E2%80%99s%20by%20JUJU%2C%20V%C3%AAdoko%2C%20Cotonou%2C%20B%C3%A9nin">Itinéraire <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="footer__base" data-enter="footer" style="--enter-delay: 1200ms">KOKI’s by JUJU</p>
+    </div>
+  </footer>
+</body>
+</html>
