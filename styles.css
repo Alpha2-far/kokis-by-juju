@@ -810,6 +810,9 @@ h2 {
     animation-timing-function: linear(0, .218 4%, .41 8%, .64 15%, .822 25%, .929 38%, .978 54%, .994 72%, 1);
   }
 
+  .hero__motion { transform: translateX(var(--hero-scroll-x, 0px)); }
+  .visit::before { transform: translateY(var(--visit-scroll-y, 0px)); }
+
   @keyframes section-enter {
     from { opacity: var(--enter-opacity, 0); transform: translateY(var(--enter-y, 30px)); }
     to { opacity: 1; transform: translateY(0); }
@@ -862,46 +865,35 @@ h2 {
     transition: opacity 1800ms var(--gallery-ease) 300ms, transform 1800ms var(--gallery-ease) 300ms;
   }
 
-  .signature-list.photo-pending [data-photo-reveal="dish"] img { opacity: 0; transform: scale(1.1); }
+  .signature-list.photo-pending [data-photo-reveal="dish"] img {
+    opacity: 0;
+    transform: scale(1.1);
+    transition: none;
+  }
+
+  .signature-card__media {
+    --ease-card-return: linear(0, .145 5%, .323 10%, .574 20%, .735 30%, .9 48%, .966 65%, 1);
+    transition: opacity 1300ms var(--ease-card-return), transform 1300ms var(--ease-card-return);
+  }
+
+  .signature-list.media-replay-pending .signature-card__media {
+    opacity: 0;
+    transform: scale(.6);
+    transition: none;
+  }
 }
 
 @media (max-width: 809px) and (prefers-reduced-motion: no-preference) {
   [data-photo-reveal="room"] img { transition: opacity 1500ms var(--ease-visual), transform 1500ms var(--ease-visual); }
-  [data-photo-reveal="room"].photo-pending img { opacity: 0; transform: scale(.9); }
+  [data-photo-reveal="room"].photo-pending img {
+    opacity: 0;
+    transform: scale(.9);
+    transition: none;
+  }
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes hero-scroll { from { transform: none; } to { transform: translateX(450px); } }
-    @keyframes visit-scroll {
-      from { transform: translateY(calc(-1 * var(--visit-pan))); }
-      to { transform: translateY(var(--visit-pan)); }
-    }
-
-    .has-motion .hero { view-timeline-name: --hero-scroll; view-timeline-inset: 0; }
-    .has-motion .hero__motion {
-      animation: hero-scroll linear both;
-      animation-timeline: --hero-scroll;
-      animation-range: exit 0% exit 100%;
-    }
-
-    .has-motion .visit { view-timeline-name: --visit-scroll; view-timeline-inset: 0; }
-    .has-motion .visit::before {
-      animation: visit-scroll linear both;
-      animation-timeline: --visit-scroll;
-      animation-range: entry 0% entry 100%;
-    }
-  }
-
-  @media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
-    @keyframes room-scroll { from { transform: none; } to { transform: translateY(-120px); } }
-
-    .has-motion .room__inner { view-timeline-name: --room-photo; }
-    .has-motion .room__photo {
-      animation: room-scroll linear both;
-      animation-timeline: --room-photo;
-    }
-  }
+@media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
+  .room__photo { transform: translateY(var(--room-scroll-y, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

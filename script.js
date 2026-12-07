@@ -376,6 +376,108 @@ function splitHeading(heading) {
   }
 }
 
+function setupScrollMotion() {
+  const largeScreen = window.matchMedia("(min-width: 810px)");
+  const hero = document.querySelector(".hero");
+  const room = document.querySelector(".room");
+  const visit = document.querySelector(".visit");
+  const tracks = [
+    { layer: hero.querySelector(".hero__motion"), property: "--hero-scroll-x", stiffness: 200 },
+    { layer: room.querySelector(".room__photo"), property: "--room-scroll-y", stiffness: 300 },
+    { layer: visit, property: "--visit-scroll-y", stiffness: 500 },
+  ].map((track) => {
+    const drift = Math.sqrt(900 - track.stiffness);
+    return { ...track, slow: -30 + drift, fast: -30 - drift, position: 0, velocity: 0, target: 0 };
+  });
+  const [heroMotion, roomMotion, visitMotion] = tracks;
+  let frame = 0;
+  let previousTime = 0;
+  let geometryChanged = false;
+
+  const clampProgress = (value) => Math.min(1, Math.max(0, value));
+
+  function measureTargets() {
+    const midpoint = window.innerHeight / 2;
+    const heroBounds = hero.getBoundingClientRect();
+    const roomBounds = room.getBoundingClientRect();
+    const visitBounds = visit.getBoundingClientRect();
+    const progress = (bounds) => clampProgress((midpoint - bounds.top) / Math.max(1, bounds.height));
+    const pan = largeScreen.matches ? 200 : 150;
+
+    // The hero begins at its resting pose at the top of the page. The other
+    // effects run as the center of the viewport crosses their section.
+    const heroDistance = Math.max(1, heroBounds.bottom + window.scrollY - midpoint);
+    heroMotion.target = 450 * clampProgress(window.scrollY / heroDistance);
+    roomMotion.target = largeScreen.matches ? -120 * progress(roomBounds) : 0;
+    visitMotion.target = pan * (2 * progress(visitBounds) - 1);
+  }
+
+  function paint(track) {
+    track.layer.style.setProperty(track.property, `${track.position.toFixed(2)}px`);
+  }
+
+  function advance(time) {
+    if (geometryChanged) {
+      measureTargets();
+      geometryChanged = false;
+    }
+
+    const elapsed = Math.max(0, Math.min((time - previousTime) / 1000, .1));
+    previousTime = time;
+    let moving = false;
+    for (const track of tracks) {
+      const displacement = track.position - track.target;
+      if (Math.abs(displacement) < .05 && Math.abs(track.velocity) < .5) {
+        track.velocity = 0;
+        if (displacement !== 0) {
+          track.position = track.target;
+          paint(track);
+        }
+        continue;
+      }
+
+      // Mass 1, damping 60. Retain velocity when the scroll changes direction.
+      const slow = (track.velocity - track.fast * displacement) / (track.slow - track.fast);
+      const fast = displacement - slow;
+      const slowTerm = slow * Math.exp(track.slow * elapsed);
+      const fastTerm = fast * Math.exp(track.fast * elapsed);
+      track.position = track.target + slowTerm + fastTerm;
+      track.velocity = track.slow * slowTerm + track.fast * fastTerm;
+      paint(track);
+      moving = true;
+    }
+
+    frame = moving ? requestAnimationFrame(advance) : 0;
+  }
+
+  function queueMotion() {
+    if (reducedMotion.matches) return;
+    geometryChanged = true;
+    if (frame) return;
+    previousTime = performance.now();
+    frame = requestAnimationFrame(advance);
+  }
+
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (reducedMotion.matches) return;
+    measureTargets();
+    for (const track of tracks) {
+      track.position = track.target;
+      track.velocity = 0;
+      paint(track);
+    }
+  }
+
+  window.addEventListener("scroll", queueMotion, { passive: true });
+  window.addEventListener("resize", queueMotion);
+  window.addEventListener("pageshow", syncMotion);
+  document.fonts?.ready.then(queueMotion);
+  reducedMotion.addEventListener("change", syncMotion);
+  syncMotion();
+}
+
 function setupReveals() {
   document.documentElement.classList.add("has-motion");
   if (!("IntersectionObserver" in window)) return;
@@ -399,12 +501,30 @@ function setupReveals() {
   document.querySelectorAll('[data-enter="words"]').forEach(splitHeading);
   onceVisible(document.querySelectorAll('[data-enter="chip"]'), 0, "is-waiting", "has-entered");
   onceVisible(document.querySelectorAll('[data-enter]:not([data-enter="chip"])'), .5, "is-waiting", "has-entered");
-  onceVisible(document.querySelectorAll('.signature-list, [data-photo-reveal="room"]'), .5, "photo-pending");
+
+  const seen = new WeakSet();
+  const mediaObserver = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (intersectionRatio >= .5) {
+        target.classList.remove("photo-pending", "media-replay-pending");
+        seen.add(target);
+      } else if (!isIntersecting && seen.has(target)) {
+        const pending = target === signatureList ? "media-replay-pending" : "photo-pending";
+        target.classList.add(pending);
+      }
+    }
+  }, { threshold: [0, .5] });
+
+  for (const media of document.querySelectorAll('.signature-list, [data-photo-reveal="room"]')) {
+    media.classList.add("photo-pending");
+    mediaObserver.observe(media);
+  }
 }
 
 const signatureList = document.querySelector(".signature-list");
 if (signatureList) {
   setupCarousel(signatureList);
+  setupScrollMotion();
   if (!reducedMotion.matches) setupReveals();
   reducedMotion.addEventListener("change", (event) => {
     if (!event.matches && !document.documentElement.classList.contains("has-motion")) setupReveals();
